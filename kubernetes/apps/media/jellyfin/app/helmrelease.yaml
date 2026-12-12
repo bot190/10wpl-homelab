@@ -1,0 +1,120 @@
+---
+apiVersion: helm.toolkit.fluxcd.io/v2
+kind: HelmRelease
+metadata:
+  name: jellyfin
+  namespace: media
+spec:
+  interval: 15m
+  chart:
+    spec:
+      chart: jellyfin
+      version: 3.4.0
+      sourceRef:
+        kind: HelmRepository
+        name: jellyfin
+        namespace: media
+  install:
+    remediation:
+      retries: 5
+  upgrade:
+    cleanupOnFail: true
+    remediation:
+      retries: 5
+  values:
+    fullnameOverride: jellyfin
+    replicaCount: 1
+    deploymentStrategy:
+      type: Recreate
+    deploymentAnnotations:
+      reloader.stakater.com/auto: "true"
+    image:
+      repository: ghcr.io/jellyfin/jellyfin
+      tag: 12.2@sha256:c3efa69a22f2691fc88d6bb035e87a8560e395a6047f062fb381c61c3185e8f5
+    serviceAccount:
+      automount: false
+    podSecurityContext:
+      runAsUser: ${MEDIA_SECURITY_CONTEXT_RUN_AS_USER}
+      runAsGroup: ${MEDIA_SECURITY_CONTEXT_RUN_AS_GROUP}
+      fsGroup: ${MEDIA_SECURITY_CONTEXT_RUN_AS_GROUP}
+      fsGroupChangePolicy: OnRootMismatch
+      runAsNonRoot: true
+    securityContext:
+      allowPrivilegeEscalation: false
+      capabilities:
+        drop: [ALL]
+    nodeSelector:
+      intel.feature.node.kubernetes.io/gpu: "true"
+    resources:
+      requests:
+        cpu: 2
+        memory: 4Gi
+      limits:
+        gpu.intel.com/i915: 1
+        memory: 8Gi
+    jellyfin:
+      env:
+        - name: TZ
+          value: "${TIMEZONE}"
+        - name: JELLYFIN_PublishedServerUrl
+          value: https://jellyfin.${SECRET_DOMAIN}
+    service:
+      type: ClusterIP
+      port: 8096
+    ingress:
+      enabled: true
+      className: nginx
+      annotations:
+        hajimari.io/icon: simple-icons:jellyfin
+        nginx.ingress.kubernetes.io/proxy-read-timeout: "3600"
+        nginx.ingress.kubernetes.io/proxy-send-timeout: "3600"
+      hosts:
+        - host: &host jellyfin.${SECRET_DOMAIN}
+          paths:
+            - path: /
+              pathType: Prefix
+      tls:
+        - hosts:
+            - *host
+    persistence:
+      config:
+        enabled: true
+        type: pvc
+        storageClass: ceph-block
+        accessMode: ReadWriteOnce
+        size: 50Gi
+      cache:
+        enabled: true
+        type: pvc
+        storageClass: ceph-block
+        accessMode: ReadWriteOnce
+        size: 50Gi
+      # Disable the chart's media PVC; use Plex's three NFS exports below.
+      media:
+        enabled: false
+    volumes:
+      - name: tv
+        nfs:
+          server: "${NFS_SERVER}"
+          path: /warehouse/media/tv
+          readOnly: true
+      - name: movies
+        nfs:
+          server: "${NFS_SERVER}"
+          path: /warehouse/media/movies
+          readOnly: true
+      - name: music
+        nfs:
+          server: "${NFS_SERVER}"
+          path: /warehouse/media/music
+          readOnly: true
+    volumeMounts:
+      - name: tv
+        mountPath: /library/tv
+        readOnly: true
+      - name: movies
+        mountPath: /library/movies
+        readOnly: true
+      - name: music
+        mountPath: /library/music
+        readOnly: true
