@@ -6,6 +6,7 @@ metadata:
   name: recyclarr
 spec:
   interval: 1h
+  timeout: 7m
   chartRef:
     kind: OCIRepository
     name: recyclarr
@@ -19,26 +20,47 @@ spec:
   values:
     controllers:
       recyclarr:
-        type: cronjob
-        cronjob:
-          schedule: "0 0 * * *"
-          backoffLimit: 0
-          concurrencyPolicy: Forbid
-          successfulJobsHistory: 1
-          failedJobsHistory: 1
-          ttlSecondsAfterFinished: 86400
+        type: deployment
+        replicas: 1
+        strategy: Recreate
+        annotations:
+          reloader.stakater.com/auto: "true"
         containers:
           app:
             image:
               repository: ghcr.io/recyclarr/recyclarr
-              tag: 8.8.1@sha256:3e9c41b9ec29bbf65fe846864058730d321a21f7695d8c0d9437b73e34d50ad9
+              tag: 9.2.0@sha256:943f593c32a28ef808a29e376adee475ec3fd17bfa85289285e3c5c18a4a1d9b
             env:
+              TZ: "${TIMEZONE}"
+              RECYCLARR_CONFIG_DIR: /config
               RECYCLARR_DATA_DIR: /config
             envFrom:
               - secretRef:
                   name: recyclarr-secret
-            args:
-              - sync
+            probes:
+              startup:
+                enabled: true
+                custom: true
+                spec:
+                  httpGet:
+                    path: /livez
+                    port: 7983
+                  periodSeconds: 5
+                  failureThreshold: 60
+              liveness:
+                enabled: true
+                custom: true
+                spec:
+                  httpGet:
+                    path: /livez
+                    port: 7983
+              readiness:
+                enabled: true
+                custom: true
+                spec:
+                  httpGet:
+                    path: /readyz
+                    port: 7983
             securityContext:
               allowPrivilegeEscalation: false
               readOnlyRootFilesystem: true
@@ -47,11 +69,10 @@ spec:
                   - ALL
             resources:
               requests:
-                cpu: 10m
+                cpu: 50m
+                memory: 256Mi
               limits:
-                memory: 128Mi
-        pod:
-          restartPolicy: Never
+                memory: 512Mi
     defaultPodOptions:
       securityContext:
         runAsNonRoot: true
@@ -73,5 +94,9 @@ spec:
         globalMounts:
           - path: /config/recyclarr.yml
             subPath: recyclarr.yml
+          - path: /config/settings.yml
+            subPath: settings.yml
       tmp:
         type: emptyDir
+        globalMounts:
+          - path: /tmp
