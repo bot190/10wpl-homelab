@@ -15,5 +15,6 @@ resources:
   - ./lidarr/ks.yaml
   - ./sabnzbd/ks.yaml
   - ./plex/ks.yaml
+  - ./music-assistant/ks.yaml
   - ./qbittorrent/ks.yaml
   - ./tdarr/ks.yaml
