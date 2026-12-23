@@ -76,6 +76,10 @@ spec:
         className: nginx
         annotations:
           hajimari.io/icon: mdi:music
+          gethomepage.dev/enabled: "true"
+          gethomepage.dev/name: lidarr
+          gethomepage.dev/group: media
+          gethomepage.dev/icon: mdi-music
           gatus.home-operations.com/endpoint: |
             path: /ping
         hosts:

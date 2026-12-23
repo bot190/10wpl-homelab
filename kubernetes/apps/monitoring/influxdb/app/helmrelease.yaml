@@ -37,6 +37,10 @@ spec:
       ingressClassName: nginx
       annotations:
         hajimari.io/icon: simple-icons:influxdb
+        gethomepage.dev/enabled: "true"
+        gethomepage.dev/name: influxdb
+        gethomepage.dev/group: monitoring
+        gethomepage.dev/icon: si-influxdb
         gatus.home-operations.com/endpoint: |
           name: influxdb
           group: infrastructure

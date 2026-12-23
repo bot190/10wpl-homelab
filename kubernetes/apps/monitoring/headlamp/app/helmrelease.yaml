@@ -30,6 +30,10 @@ spec:
       ingressClassName: nginx
       annotations:
         hajimari.io/icon: mdi:kubernetes
+        gethomepage.dev/enabled: "true"
+        gethomepage.dev/name: headlamp
+        gethomepage.dev/group: monitoring
+        gethomepage.dev/icon: mdi-kubernetes
       hosts:
         - host: &host "headlamp.${SECRET_DOMAIN}"
           paths:

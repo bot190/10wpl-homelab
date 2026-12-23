@@ -96,6 +96,11 @@ spec:
     ingress:
       app:
         className: nginx
+        annotations:
+          gethomepage.dev/enabled: "true"
+          gethomepage.dev/name: Atuin
+          gethomepage.dev/group: default
+          gethomepage.dev/icon: mdi-console
         hosts:
           - host: &host "{{ .Release.Name }}.${SECRET_DOMAIN}"
             paths:

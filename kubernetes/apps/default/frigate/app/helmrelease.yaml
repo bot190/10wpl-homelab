@@ -94,6 +94,10 @@ spec:
         className: nginx
         annotations:
           hajimari.io/icon: mdi:cctv
+          gethomepage.dev/enabled: "true"
+          gethomepage.dev/name: frigate
+          gethomepage.dev/group: default
+          gethomepage.dev/icon: mdi-cctv
           gatus.home-operations.com/endpoint: |
             path: /api/version
         hosts:

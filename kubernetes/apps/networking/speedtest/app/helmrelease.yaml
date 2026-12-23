@@ -51,6 +51,10 @@ spec:
         enabled: true
         className: nginx
         annotations:
+          gethomepage.dev/enabled: "true"
+          gethomepage.dev/name: Speedtest
+          gethomepage.dev/group: networking
+          gethomepage.dev/icon: mdi-speedometer
           hajimari.io/icon: mdi:speedometer
         hosts:
           - host: &host speedtest.${SECRET_DOMAIN}

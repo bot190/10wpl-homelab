@@ -58,6 +58,10 @@ spec:
         className: nginx
         annotations:
           hajimari.io/icon: mdi:plex
+          gethomepage.dev/enabled: "true"
+          gethomepage.dev/name: plex
+          gethomepage.dev/group: media
+          gethomepage.dev/icon: mdi-plex
           nginx.ingress.kubernetes.io/app-root: /web
           nginx.ingress.kubernetes.io/backend-protocol: "HTTPS"
           # nginx.ingress.kubernetes.io/server-snippet: |

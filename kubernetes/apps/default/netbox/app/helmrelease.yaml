@@ -203,6 +203,10 @@ spec:
       className: nginx
       annotations:
         hajimari.io/icon: netbox.default.svc.cluster.local/static/logo_netbox_bright_teal.svg
+        gethomepage.dev/enabled: "true"
+        gethomepage.dev/name: netbox
+        gethomepage.dev/group: default
+        gethomepage.dev/icon: mdi-network
       hosts:
         - host: "netbox.${SECRET_DOMAIN}"
           paths:

@@ -77,6 +77,10 @@ spec:
         className: nginx
         annotations:
           hajimari.io/icon: mdi:movie
+          gethomepage.dev/enabled: "true"
+          gethomepage.dev/name: radarr
+          gethomepage.dev/group: media
+          gethomepage.dev/icon: mdi-movie
           gatus.home-operations.com/endpoint: |
             path: /ping
         hosts:

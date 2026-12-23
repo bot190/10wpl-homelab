@@ -47,6 +47,10 @@ spec:
         enabled: true
         ingressClassName: nginx
         annotations:
+          gethomepage.dev/enabled: "true"
+          gethomepage.dev/name: AlertManager
+          gethomepage.dev/group: monitoring
+          gethomepage.dev/icon: alertmanager.png
           hajimari.io/appName: AlertManager
           hajimari.io/icon: simple-icons:alertmanager
         pathType: Prefix
@@ -158,6 +162,10 @@ spec:
         enabled: true
         ingressClassName: nginx
         annotations:
+          gethomepage.dev/enabled: "true"
+          gethomepage.dev/name: Prometheus
+          gethomepage.dev/group: monitoring
+          gethomepage.dev/icon: prometheus.png
           hajimari.io/appName: Prometheus
           hajimari.io/icon: simple-icons:prometheus
         pathType: Prefix
