@@ -10,6 +10,8 @@ spec:
   commonMetadata:
     labels:
       app.kubernetes.io/name: *app
+  dependsOn:
+    - name: envoy-gateway-pilot
   path: ./kubernetes/apps/networking/speedtest/app
   prune: false
   sourceRef:

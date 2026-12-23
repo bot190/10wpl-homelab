@@ -51,10 +51,6 @@ spec:
         enabled: true
         className: nginx
         annotations:
-          gethomepage.dev/enabled: "true"
-          gethomepage.dev/name: Speedtest
-          gethomepage.dev/group: networking
-          gethomepage.dev/icon: mdi-speedometer
           hajimari.io/icon: mdi:speedometer
         hosts:
           - host: &host speedtest.${SECRET_DOMAIN}
@@ -67,3 +63,23 @@ spec:
         tls:
           - hosts:
               - *host
+    route:
+      main:
+        kind: HTTPRoute
+        annotations:
+          gethomepage.dev/enabled: "true"
+          gethomepage.dev/group: "{{ .Release.Namespace }}"
+          gethomepage.dev/icon: mdi-speedometer
+        hostnames:
+          - *host
+        parentRefs:
+          - name: internal
+            sectionName: https
+        rules:
+          - matches:
+              - path:
+                  type: PathPrefix
+                  value: /
+            backendRefs:
+              - identifier: app
+                port: http
