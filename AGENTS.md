@@ -141,6 +141,21 @@ Match the neighboring HelmRelease conventions for:
 - services, ingress, persistence, and monitoring
 - Reloader annotations when configuration or secrets should trigger restarts
 
+## Application PostgreSQL Databases
+
+Use the `init-db` init-container pattern from the `*arr` applications for new
+apps on the shared PostgreSQL cluster. Declare the init container in the app's
+HelmRelease and make its Flux Kustomization depend on
+`cloudnative-pg-cluster`. The init container provisions the application's
+database and login role before the app starts.
+
+Keep the PostgreSQL connection and `INIT_POSTGRES_*` settings in the app's
+SOPS-encrypted Secret. Pass the PostgreSQL superuser credential to the init
+container and give the application container only the credentials it needs.
+Keep all app-specific database resources under the app directory. Do not add
+Database resources, managed roles, or credential Secrets for new apps under
+`kubernetes/apps/postgres/cloudnative-pg/cluster/`.
+
 ## Variables And Secrets
 
 Non-sensitive shared values are stored in

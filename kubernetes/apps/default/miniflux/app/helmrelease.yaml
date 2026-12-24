@@ -1,0 +1,114 @@
+---
+# yaml-language-server: $schema=https://raw.githubusercontent.com/bjw-s/helm-charts/main/charts/other/app-template/schemas/helmrelease-helm-v2.schema.json
+apiVersion: helm.toolkit.fluxcd.io/v2
+kind: HelmRelease
+metadata:
+  name: miniflux
+  namespace: default
+spec:
+  interval: 30m
+  chartRef:
+    kind: OCIRepository
+    name: miniflux
+  install:
+    remediation:
+      retries: 3
+  upgrade:
+    cleanupOnFail: true
+    remediation:
+      strategy: rollback
+      retries: 3
+  values:
+    controllers:
+      miniflux:
+        strategy: Recreate
+        annotations:
+          reloader.stakater.com/auto: "true"
+        initContainers:
+          init-db:
+            image:
+              repository: ghcr.io/onedr0p/postgres-init
+              tag: "16"
+            envFrom:
+              - secretRef:
+                  name: &secret miniflux-secret
+        containers:
+          app:
+            image:
+              repository: docker.io/miniflux/miniflux
+              tag: "2.3.7"
+            env:
+              BASE_URL: "https://rss.${SECRET_DOMAIN}"
+              RUN_MIGRATIONS: "1"
+              CREATE_ADMIN: "1"
+              ADMIN_USERNAME: admin
+              DATABASE_URL:
+                valueFrom:
+                  secretKeyRef:
+                    name: *secret
+                    key: DATABASE_URL
+              ADMIN_PASSWORD:
+                valueFrom:
+                  secretKeyRef:
+                    name: *secret
+                    key: ADMIN_PASSWORD
+            probes:
+              startup:
+                enabled: true
+                custom: true
+                spec:
+                  tcpSocket:
+                    port: &port 8080
+                  periodSeconds: 5
+                  failureThreshold: 24
+              liveness:
+                enabled: true
+                custom: true
+                spec:
+                  tcpSocket:
+                    port: *port
+              readiness:
+                enabled: true
+                custom: true
+                spec:
+                  httpGet:
+                    path: /readiness
+                    port: *port
+            securityContext:
+              runAsNonRoot: true
+              runAsUser: 65534
+              runAsGroup: 65534
+              allowPrivilegeEscalation: false
+              readOnlyRootFilesystem: true
+              capabilities:
+                drop: ["ALL"]
+            resources:
+              requests:
+                cpu: 10m
+                memory: 64Mi
+              limits:
+                memory: 256Mi
+    defaultPodOptions:
+      securityContext:
+        seccompProfile:
+          type: RuntimeDefault
+    service:
+      app:
+        controller: miniflux
+        ports:
+          http:
+            port: *port
+    ingress:
+      app:
+        className: nginx
+        hosts:
+          - host: &host "rss.${SECRET_DOMAIN}"
+            paths:
+              - path: /
+                pathType: Prefix
+                service:
+                  identifier: app
+                  port: http
+        tls:
+          - hosts:
+              - *host
