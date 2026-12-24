@@ -9,6 +9,7 @@ resources:
   - ./hajimari/ks.yaml
   - ./homepage/ks.yaml
   - ./mosquitto/ks.yaml
+  - ./miniflux/ks.yaml
   - ./minio/ks.yaml
   - ./forgejo/ks.yaml
   - ./netbox/ks.yaml
