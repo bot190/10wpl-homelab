@@ -46,6 +46,10 @@ spec:
         className: nginx
         annotations:
           hajimari.io/icon: mdi:chart-areaspline
+          gethomepage.dev/enabled: "true"
+          gethomepage.dev/name: tautulli
+          gethomepage.dev/group: media
+          gethomepage.dev/icon: mdi-chart-areaspline
         hosts:
           - host: &host "{{ .Release.Name }}.${SECRET_DOMAIN}"
             paths:

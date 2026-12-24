@@ -33,6 +33,11 @@ spec:
     ingress:
       dashboard:
         ingressClassName: nginx
+        annotations:
+          gethomepage.dev/enabled: "true"
+          gethomepage.dev/name: Rook
+          gethomepage.dev/group: rook-ceph
+          gethomepage.dev/icon: rook.png
         host:
           name: rook.${SECRET_DOMAIN}
           path: /

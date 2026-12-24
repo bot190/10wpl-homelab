@@ -50,6 +50,10 @@ spec:
         className: nginx
         annotations:
           hajimari.io/icon: mdi:book-multiple
+          gethomepage.dev/enabled: "true"
+          gethomepage.dev/name: stump
+          gethomepage.dev/group: media
+          gethomepage.dev/icon: mdi-book-multiple
         hosts:
           - host: &host "{{ .Release.Name }}.${SECRET_DOMAIN}"
             paths:

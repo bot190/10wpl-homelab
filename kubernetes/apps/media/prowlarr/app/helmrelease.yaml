@@ -76,6 +76,10 @@ spec:
         className: nginx
         annotations:
           hajimari.io/icon: cbi:prowlarr
+          gethomepage.dev/enabled: "true"
+          gethomepage.dev/name: prowlarr
+          gethomepage.dev/group: media
+          gethomepage.dev/icon: prowlarr.png
           gatus.home-operations.com/endpoint: |
             path: /ping
         hosts:

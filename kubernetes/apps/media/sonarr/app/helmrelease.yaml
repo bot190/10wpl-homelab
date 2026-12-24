@@ -76,6 +76,10 @@ spec:
         className: nginx
         annotations:
           hajimari.io/icon: mdi:television-classic
+          gethomepage.dev/enabled: "true"
+          gethomepage.dev/name: sonarr
+          gethomepage.dev/group: media
+          gethomepage.dev/icon: mdi-television-classic
           gatus.home-operations.com/endpoint: |
             path: /ping
         hosts:

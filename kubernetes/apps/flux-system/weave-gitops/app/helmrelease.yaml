@@ -36,6 +36,10 @@ spec:
         nginx.ingress.kubernetes.io/whitelist-source-range: |
           10.0.0.0/8,172.16.0.0/12,192.168.0.0/16
         hajimari.io/icon: sawtooth-wave
+        gethomepage.dev/enabled: "true"
+        gethomepage.dev/name: weave-gitops
+        gethomepage.dev/group: flux-system
+        gethomepage.dev/icon: mdi-source-branch
       hosts:
         - host: &host "gitops.${SECRET_DOMAIN}"
           paths:

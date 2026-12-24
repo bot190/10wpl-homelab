@@ -95,6 +95,10 @@ spec:
         className: nginx
         annotations:
           hajimari.io/icon: mdi:database-import
+          gethomepage.dev/enabled: "true"
+          gethomepage.dev/name: minio
+          gethomepage.dev/group: default
+          gethomepage.dev/icon: mdi-database-import
           gatus.home-operations.com/endpoint: |
             name: Minio
             group: infrastructure

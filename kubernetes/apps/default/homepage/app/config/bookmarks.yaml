@@ -1,0 +1,73 @@
+- External:
+  - Radar:
+    - href: https://radar.weather.gov/?settings=v1_eyJhZ2VuZGEiOnsiaWQiOiJuYXRpb25hbCIsImNlbnRlciI6Wy05OC4xNzQsMzguMzc2XSwibG9jYXRpb24iOlstODEuOTE0LDM4LjgwNV0sInpvb20iOjUsImxheWVyIjoiYnJlZl9xY2QifSwiYW5pbWF0aW5nIjp0cnVlLCJiYXNlIjoic3RhbmRhcmQiLCJhcnRjYyI6ZmFsc2UsImNvdW50eSI6ZmFsc2UsImN3YSI6ZmFsc2UsInJmYyI6ZmFsc2UsInN0YXRlIjp0cnVlLCJtZW51Ijp0cnVlLCJzaG9ydEZ1c2VkT25seSI6dHJ1ZSwib3BhY2l0eSI6eyJhbGVydHMiOjEsImxvY2FsIjowLjYsImxvY2FsU3RhdGlvbnMiOjAuOCwibmF0aW9uYWwiOjAuNn19
+      icon: mdi-weather-cloudy
+- CBR:
+  - Router:
+    - href: https://cbr-firewall.${INTERNAL_DOMAIN}
+      icon: mdi-wall-fire
+  - Switch:
+    - href: https://cbr-sw01-master.${INTERNAL_DOMAIN}:4343/
+      icon: mdi-switch
+  - HP iLO:
+    - href: https://cbr-ilo.${INTERNAL_DOMAIN}
+      icon: mdi-server
+  - HP Proxmox:
+    - href: https://cbr-proxmox-0.${INTERNAL_DOMAIN}:8006/
+      icon: mdi-server-network
+  - Dell iDrac:
+    - href: https://cbr-idrac.${INTERNAL_DOMAIN}
+      icon: mdi-server
+  - Dell ESXi:
+    - href: https://cbr-esxi-0.${INTERNAL_DOMAIN}/
+      icon: mdi-server-network
+  - Syncthing:
+    - href: http://storage1.${INTERNAL_DOMAIN}:8384/
+      icon: mdi-sync
+- 40McK:
+  - Router:
+    - href: https://40mck-firewall1.${INTERNAL_DOMAIN}
+      icon: mdi-wall-fire
+  - Switch:
+    - href: http://40mck-switch-0.${INTERNAL_DOMAIN}
+      icon: mdi-switch
+  - WAP:
+    - href: http://40mck-wap-0.${INTERNAL_DOMAIN}
+      icon: mdi-access-point
+  - Router Proxmox:
+    - href: https://40mck-proxmox-0.${INTERNAL_DOMAIN}:8006
+      icon: mdi-access-point
+  - Home Assistant:
+    - href: http://40mck-ha.${INTERNAL_DOMAIN}:8123
+      icon: mdi-home-assistant
+  - Z-Wave:
+    - href: https://40mck-zwave.${INTERNAL_DOMAIN}:8091/
+      icon: mdi-z-wave
+  - Syncthing:
+    - href: http://40mck-storage-1.${INTERNAL_DOMAIN}:8384/
+      icon: mdi-sync
+  - Proxmox 1:
+    - href: https://40mck-proxmox-1.${INTERNAL_DOMAIN}:8006
+      icon: mdi-server
+  - Proxmox 1 BMC:
+    - href: https://40mck-proxmox-1-bmc.${INTERNAL_DOMAIN}
+      icon: mdi-server-outline
+- 10WPL:
+  - Router:
+    - href: https://helgrind.${INTERNAL_DOMAIN}
+      icon: mdi-wall-fire
+  - Ender3:
+    - href: http://ender3.${INTERNAL_DOMAIN}
+      icon: mdi-printer-3d
+  - Voron0:
+    - href: http://voron0.${INTERNAL_DOMAIN}
+      icon: mdi-printer-3d
+  - Home Assistant:
+    - href: https://10wpl-ha.${INTERNAL_DOMAIN}:8123
+      icon: mdi-home-assistant
+  - Z-Wave:
+    - href: https://10wpl-zwave.${INTERNAL_DOMAIN}:8091
+      icon: mdi-z-wave
+  - Syncthing:
+    - href: http://svellhjall.${INTERNAL_DOMAIN}:8384/
+      icon: mdi-sync

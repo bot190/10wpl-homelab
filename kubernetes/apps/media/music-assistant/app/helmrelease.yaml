@@ -62,6 +62,11 @@ spec:
       app:
         enabled: true
         className: nginx
+        annotations:
+          gethomepage.dev/enabled: "true"
+          gethomepage.dev/name: Music Assistant
+          gethomepage.dev/group: media
+          gethomepage.dev/icon: music-assistant.png
         hosts:
           - host: &host "{{ .Release.Name }}.${SECRET_DOMAIN}"
             paths:

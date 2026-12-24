@@ -87,6 +87,10 @@ spec:
       enabled: true
       annotations:
         hajimari.io/icon: eos-icons:monitoring
+        gethomepage.dev/enabled: "true"
+        gethomepage.dev/name: gatus
+        gethomepage.dev/group: monitoring
+        gethomepage.dev/icon: gatus.png
       className: nginx
       hosts:
         - host: &host "{{ .Release.Name }}.${SECRET_DOMAIN}"
